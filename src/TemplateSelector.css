@@ -1,0 +1,193 @@
+/* TemplateSelector.css – Modern template picker */
+
+.template-selector {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.template-selector h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 0.75rem;
+}
+
+/* Grid layout */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Template cards */
+.template-card {
+  background-color: #f9f9f9;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 1.5rem 1rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.template-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+  border-color: #d0d0d0;
+}
+
+.template-card.selected {
+  border-color: #3b82f6;
+  background-color: #f0f7ff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Preview area */
+.template-preview {
+  margin-bottom: 1rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.template-preview div {
+  width: 100%;
+  max-width: 180px;
+  height: 220px;
+  background: linear-gradient(145deg, #e6e9f0, #f0f3f8);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 1rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 4px 8px rgba(0,0,0,0.1);
+  transition: background 0.2s;
+}
+
+.template-card:hover .template-preview div {
+  background: linear-gradient(145deg, #dce1ec, #e8ecf5);
+}
+
+.template-card.selected .template-preview div {
+  background: linear-gradient(145deg, #cbd5e1, #d9e2ef);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 0 4px 12px rgba(59,130,246,0.3);
+}
+
+/* Template name */
+.template-card p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  margin: 0.5rem 0 0;
+}
+
+/* Action buttons container */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Base button styles */
+.actions button {
+  padding: 0.75rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Back buttons (Back to Form, Welcome Page) */
+.actions button:not(:last-child) {
+  background-color: #6b7280;
+  color: white;
+}
+
+.actions button:not(:last-child):hover {
+  background-color: #4b5563;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Download PDF button – primary action */
+.actions button:last-child {
+  background-color: #10b981;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 2.2rem;
+}
+
+.actions button:last-child:hover:not(:disabled) {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.template-preview {
+  width: 100%;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.template-thumbnail {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  object-fit: cover; /* ensures image covers the area without distortion */
+}
+
+.template-card:hover .template-thumbnail {
+  transform: scale(1.02);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .template-selector {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .template-grid {
+    gap: 1rem;
+  }
+
+  .template-card {
+    padding: 1rem 0.5rem;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
